@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.netlify/
+fonts-src/*.ttf
+test-results/
+playwright-report/
+video/node_modules/
+video/out/*.mp4.part
+video/capture/
+video/.cache/
+*.log
+.env
