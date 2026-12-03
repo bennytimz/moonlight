@@ -139,6 +139,16 @@ def server():
         if src.startswith('Fraunces'):
             add_yoruba(f)
         f = instancer.instantiateVariableFont(f, pins)
+        fam = 'Figtree' if src.startswith('Figtree') else 'Fraunces'
+        style = 'Italic' if 'Italic' in src else 'Regular'
+        nm = f['name']
+        for rec in list(nm.names):
+            if rec.nameID in (16, 17, 21, 22):
+                nm.removeNames(nameID=rec.nameID)
+        nm.setName(fam, 1, 3, 1, 0x409)
+        nm.setName(style, 2, 3, 1, 0x409)
+        nm.setName(f'{fam} {style}'.replace(' Regular', ''), 4, 3, 1, 0x409)
+        nm.setName(f'{fam}-{style}', 6, 3, 1, 0x409)
         sub(f, SRV / name, None)
 
 

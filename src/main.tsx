@@ -1,4 +1,4 @@
-import { StrictMode, Suspense, lazy, useEffect } from 'react';
+import { Component, StrictMode, Suspense, lazy, useEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles/base.css';
 import Landing from './pages/Landing';
@@ -20,6 +20,31 @@ function Loader() {
   );
 }
 
+/** On-theme error page: a broken chunk or render never leaves a blank screen. */
+class Guard extends Component<{ children: ReactNode; path: string }, { err: boolean }> {
+  state = { err: false };
+  static getDerivedStateFromError() {
+    return { err: true };
+  }
+  componentDidUpdate(prev: { path: string }) {
+    if (prev.path !== this.props.path && this.state.err) this.setState({ err: false });
+  }
+  render() {
+    if (!this.state.err) return this.props.children;
+    return (
+      <main className="sky page-error">
+        <Moon phase={0.5} size={150} mood="dim" />
+        <p className="kicker">Something went wrong</p>
+        <h1>A cloud passed over the moon.</h1>
+        <p>Your seat is saved on this device. Reload and you’ll be right back at the table.</p>
+        <button className="btn" onClick={() => location.reload()}>
+          Reload
+        </button>
+      </main>
+    );
+  }
+}
+
 function App() {
   const path = usePath();
   let page;
@@ -36,7 +61,11 @@ function App() {
     else if (path === '/how-it-works') document.title = 'How Moonlight works — Netlify Server';
     else if (path === '/') document.title = 'Moonlight — the game that makes your family tell its stories';
   }, [path]);
-  return <Suspense fallback={<Loader />}>{page}</Suspense>;
+  return (
+    <Guard path={path}>
+      <Suspense fallback={<Loader />}>{page}</Suspense>
+    </Guard>
+  );
 }
 
 // Internal links without full reloads.

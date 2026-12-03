@@ -316,6 +316,7 @@ async function handle(req: http.IncomingMessage, res: http.ServerResponse) {
     // --- create a room
     if (path === '/api/rooms' && req.method === 'POST') {
       if (limited('create:' + ip, 12, 60_000)) return json(res, 429, { error: 'slow_down' });
+      if (rooms.size >= 500) return json(res, 503, { error: 'busy' });
       const body = await readBody(req, 2048);
       let input: { family?: string; demo?: boolean } = {};
       try {
