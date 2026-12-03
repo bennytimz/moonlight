@@ -1,0 +1,4 @@
+1
+00:00:00,100 --> 00:00:06,836
+In the Hum, an elder hums a song from their youth, and the family guesses the song and the year.
+

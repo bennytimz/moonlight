@@ -450,7 +450,13 @@ server.on('upgrade', (req, socket, head) => {
   const url = new URL(req.url || '/', 'http://x');
   if (url.pathname !== '/ws') return socket.destroy();
   const code = (url.searchParams.get('room') || '').toUpperCase();
-  const geo = geoNow();
+  let geo = geoNow();
+  // Local development only: lets the e2e/video scripts seat a relative "far away".
+  const devGeo = process.env.NETLIFY_DEV === 'true' ? req.headers['x-moonlight-dev-geo'] : undefined;
+  if (typeof devGeo === 'string') {
+    const [country, countryName, city] = devGeo.split('|');
+    geo = { country, countryName, city };
+  }
   wss.handleUpgrade(req, socket, head, (ws) => void attach(ws, code, geo));
 });
 

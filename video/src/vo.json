@@ -1,0 +1,238 @@
+{
+ "h1": {
+  "text": "Every holiday, the whole family is at one table… and everyone is on their phone.",
+  "dur": 5.74,
+  "cues": [
+   [
+    0.1,
+    5.784
+   ]
+  ]
+ },
+ "h2": {
+  "text": "In Yoruba homes, evenings once belonged to the elders: riddles and stories under the moonlight. Àlọ́.",
+  "dur": 8.16,
+  "cues": [
+   [
+    0.1,
+    7.31
+   ],
+   [
+    7.26,
+    8.155
+   ]
+  ]
+ },
+ "h3": {
+  "text": "The Malian writer Amadou Hampâté Bâ said it best: when an old man dies, a library burns.",
+  "dur": 6.77,
+  "cues": [
+   [
+    0.1,
+    6.81
+   ]
+  ]
+ },
+ "h4": {
+  "text": "So we turned the phones into the thing that brings the stories back. This is Moonlight.",
+  "dur": 5.47,
+  "cues": [
+   [
+    0.1,
+    4.007
+   ],
+   [
+    3.957,
+    5.457
+   ]
+  ]
+ },
+ "n1": {
+  "text": "Light the Moon on the TV. The family scans in, and Uncle Femi joins from London. Then the night opens the old way: the screen calls “Àlọ́ o!”, and every phone answers.",
+  "dur": 11.88,
+  "cues": [
+   [
+    0.1,
+    1.968
+   ],
+   [
+    1.918,
+    6.076
+   ],
+   [
+    6.076,
+    9.957
+   ],
+   [
+    9.957,
+    11.878
+   ]
+  ]
+ },
+ "t1": {
+  "text": "Tell Me True. The Moon asks about one of you: what was Grandma Ronke’s first job? Grandma types the truth. Everyone else writes a convincing lie.",
+  "dur": 9.96,
+  "cues": [
+   [
+    0.1,
+    1.363
+   ],
+   [
+    1.313,
+    5.405
+   ],
+   [
+    5.405,
+    7.339
+   ],
+   [
+    7.339,
+    9.944
+   ]
+  ]
+ },
+ "t2": {
+  "text": "Then everyone votes. The lies turn over one by one, until the truth glows. And Grandma tells the story.",
+  "dur": 7.85,
+  "cues": [
+   [
+    0.1,
+    2.021
+   ],
+   [
+    1.971,
+    5.76
+   ],
+   [
+    5.76,
+    7.826
+   ]
+  ]
+ },
+ "a1": {
+  "text": "Every round, someone secretly holds the Hidden Almond, a Danish Christmas trick. Play it to double your points, then everyone guesses who had it.",
+  "dur": 10.7,
+  "cues": [
+   [
+    0.1,
+    6.613
+   ],
+   [
+    6.563,
+    10.694
+   ]
+  ]
+ },
+ "r1": {
+  "text": "The Àlọ́ Riddle Race: riddles in the old moonlight spirit. The faster you answer, the more you score.",
+  "dur": 7.25,
+  "cues": [
+   [
+    0.1,
+    4.534
+   ],
+   [
+    4.484,
+    7.234
+   ]
+  ]
+ },
+ "m1": {
+  "text": "In the Hum, an elder hums a song from their youth, and the family guesses the song and the year.",
+  "dur": 6.79,
+  "cues": [
+   [
+    0.1,
+    6.836
+   ]
+  ]
+ },
+ "v1": {
+  "text": "Then versus Now pairs the eldest with the youngest. How would Grandma rate TikTok out of ten? Everyone slides a guess, and the dial decides.",
+  "dur": 9.48,
+  "cues": [
+   [
+    0.1,
+    3.744
+   ],
+   [
+    3.694,
+    6.155
+   ],
+   [
+    6.155,
+    9.457
+   ]
+  ]
+ },
+ "p1": {
+  "text": "The finale is Pakkeleg, a Danish present game. Roll a six to grab a parcel, then steal before a hidden timer runs out. The winner is crowned Keeper of the Moon.",
+  "dur": 11.69,
+  "cues": [
+   [
+    0.1,
+    3.678
+   ],
+   [
+    3.628,
+    9.128
+   ],
+   [
+    9.128,
+    11.681
+   ]
+  ]
+ },
+ "b1": {
+  "text": "When the night ends, everything is kept in the Book: the true stories, the voice notes, the hums, and every country your family joined from. Send it to everyone.",
+  "dur": 11.52,
+  "cues": [
+   [
+    0.1,
+    9.955
+   ],
+   [
+    9.905,
+    11.51
+   ]
+  ]
+ },
+ "b2": {
+  "text": "A library that doesn’t burn.",
+  "dur": 2.4,
+  "cues": [
+   [
+    0.1,
+    2.428
+   ]
+  ]
+ },
+ "x1": {
+  "text": "Under the hood, one Netlify Server runs the whole night. It holds the live state, keeps the secrets, runs every timer and rolls fair dice, saving each room to Netlify Blobs.",
+  "dur": 12.94,
+  "cues": [
+   [
+    0.1,
+    4.178
+   ],
+   [
+    4.128,
+    12.931
+   ]
+  ]
+ },
+ "x2": {
+  "text": "Moonlight. Light it tonight.",
+  "dur": 2.52,
+  "cues": [
+   [
+    0.1,
+    1.257
+   ],
+   [
+    1.207,
+    2.51
+   ]
+  ]
+ }
+}

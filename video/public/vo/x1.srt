@@ -1,0 +1,8 @@
+1
+00:00:00,100 --> 00:00:04,178
+Under the hood, one Netlify Server runs the whole night.
+
+2
+00:00:04,128 --> 00:00:12,931
+It holds the live state, keeps the secrets, runs every timer and rolls fair dice, saving each room to Netlify Blobs.
+

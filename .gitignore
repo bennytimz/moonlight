@@ -10,3 +10,7 @@ video/capture/
 video/.cache/
 *.log
 .env
+video/public/clips/
+video/out/seg/
+video/out/*.wav
+video/out/mix.wav
