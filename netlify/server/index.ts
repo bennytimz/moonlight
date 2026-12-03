@@ -145,9 +145,13 @@ function send(c: Client, msg: unknown) {
   if (c.ws.readyState === c.ws.OPEN) c.ws.send(JSON.stringify(msg));
 }
 
-function sync(l: Live, c: Client, full = false) {
-  const pub = l.room.publicView();
-  const me = c.pid ? l.room.privateView(c.pid) : null;
+// Views can share arrays with the live engine state, so every view kept as a
+// diff baseline is a detached snapshot.
+const snap = <T,>(v: T): T => (v == null ? v : (JSON.parse(JSON.stringify(v)) as T));
+
+function sync(l: Live, c: Client, full = false, shared?: PublicView) {
+  const pub = shared ?? snap(l.room.publicView());
+  const me = c.pid ? snap(l.room.privateView(c.pid)) : null;
   if (full || !c.pub) {
     send(c, { t: 'full', pub, me, host: c.host, now: Date.now() });
   } else {
@@ -161,7 +165,8 @@ function sync(l: Live, c: Client, full = false) {
 
 /** Call after anything in a room may have changed. */
 function changed(l: Live) {
-  for (const c of l.clients) sync(l, c);
+  const pub = snap(l.room.publicView());
+  for (const c of l.clients) sync(l, c, false, pub);
   schedule(l);
   if (l.room.s.phase.seq !== l.lastSeq) {
     l.lastSeq = l.room.s.phase.seq;

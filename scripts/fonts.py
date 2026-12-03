@@ -44,6 +44,78 @@ def sub(font: TTFont, out: Path, flavor: str | None, features=('kern', 'liga', '
     print(out.name, out.stat().st_size)
 
 
+def add_yoruba(t: TTFont):
+    """Fraunces has no mark positioning, so a tone mark on an underdotted vowel
+    (the o-dot-below + acute of ``àlọ́``) lands beside the letter. Build composite
+    glyphs for those pairs and a ``ccmp`` ligature that swaps them in."""
+    from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphComponent
+    from fontTools.ttLib.tables.TupleVariation import TupleVariation
+    from fontTools.otlLib import builder as otl
+    from fontTools.ttLib.tables import otTables as ot
+    cmap = t.getBestCmap()
+    glyf, hmtx = t['glyf'], t['hmtx']
+    gvar = t['gvar'].variations if 'gvar' in t else None
+    ligs = {}
+    for dotted, accented, mark in [(0x1ECD, 0xF2, 0x300), (0x1ECD, 0xF3, 0x301), (0x1EB9, 0xE8, 0x300), (0x1EB9, 0xE9, 0x301),
+                                   (0x1ECC, 0xD2, 0x300), (0x1ECC, 0xD3, 0x301), (0x1EB8, 0xC8, 0x300), (0x1EB8, 0xC9, 0x301)]:
+        if dotted not in cmap or accented not in cmap or mark not in cmap:
+            continue
+        d, a = glyf[cmap[dotted]], glyf[cmap[accented]]
+        if not (d.isComposite() and a.isComposite()):
+            continue
+        name = f'{cmap[dotted]}_{cmap[mark]}.yo'
+        g = Glyph()
+        g.numberOfContours = -1
+        g.components = []
+        for c in list(a.components) + list(d.components[1:]):
+            n = GlyphComponent()
+            n.glyphName, n.x, n.y, n.flags = c.glyphName, c.x, c.y, c.flags & ~0x0200
+            g.components.append(n)
+        glyf.glyphs[name] = g
+        t.glyphOrder.append(name)
+        hmtx[name] = hmtx[cmap[accented]]
+        if gvar is not None:
+            out = []
+            dv = {tuple(sorted(v.axes.items())): v for v in gvar.get(cmap[dotted], [])}
+            for v in gvar.get(cmap[accented], []):
+                m = dv.get(tuple(sorted(v.axes.items())))
+                extra = list(m.coordinates[1:len(d.components)]) if m else [(0, 0)] * (len(d.components) - 1)
+                coords = list(v.coordinates[: len(a.components)]) + [c or (0, 0) for c in extra] + list(v.coordinates[len(a.components):])
+                out.append(TupleVariation(dict(v.axes), coords))
+            gvar[name] = out
+        ligs[(cmap[dotted], cmap[mark])] = name
+    order = list(t.getGlyphOrder())
+    t.setGlyphOrder(order)
+    glyf.glyphOrder = order
+    if not ligs:
+        return
+    gsub = t['GSUB'].table
+    lookup = otl.buildLookup([otl.buildLigatureSubstSubtable({k: v for k, v in ligs.items()})])
+    gsub.LookupList.Lookup.append(lookup)
+    gsub.LookupList.LookupCount = len(gsub.LookupList.Lookup)
+    idx = len(gsub.LookupList.Lookup) - 1
+    fr = ot.FeatureRecord()
+    fr.FeatureTag = 'ccmp'
+    fr.Feature = ot.Feature()
+    fr.Feature.FeatureParams = None
+    fr.Feature.LookupListIndex = [idx]
+    fr.Feature.LookupCount = 1
+    recs = gsub.FeatureList.FeatureRecord
+    recs.insert(0, fr)
+    gsub.FeatureList.FeatureCount = len(recs)
+    for sr in gsub.ScriptList.ScriptRecord:
+        for ls in [sr.Script.DefaultLangSys] + [l.LangSys for l in sr.Script.LangSysRecord]:
+            if ls is None:
+                continue
+            ls.FeatureIndex = [0] + [i + 1 for i in ls.FeatureIndex]
+            ls.FeatureCount = len(ls.FeatureIndex)
+    if getattr(gsub, 'FeatureVariations', None):
+        for r in gsub.FeatureVariations.FeatureVariationRecord:
+            for ts in r.FeatureTableSubstitution.SubstitutionRecord:
+                ts.FeatureIndex += 1
+    t['maxp'].numGlyphs = len(t.glyphOrder)
+
+
 def web():
     for src, name, pins in [
         ('Fraunces.ttf', 'fraunces.woff2', {'SOFT': 50, 'WONK': 0, 'wght': (400, 700), 'opsz': (24, 144)}),
@@ -51,6 +123,8 @@ def web():
         ('Figtree.ttf', 'figtree.woff2', {'wght': (400, 800)}),
     ]:
         f = TTFont(SRC / src)
+        if src.startswith('Fraunces'):
+            add_yoruba(f)
         f = instancer.instantiateVariableFont(f, pins)
         sub(f, WEB / name, 'woff2')
 
@@ -62,6 +136,8 @@ def server():
         ('Figtree.ttf', 'figtree-600.ttf', {'wght': 600}),
     ]:
         f = TTFont(SRC / src)
+        if src.startswith('Fraunces'):
+            add_yoruba(f)
         f = instancer.instantiateVariableFont(f, pins)
         sub(f, SRV / name, None)
 

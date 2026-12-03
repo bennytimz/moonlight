@@ -1346,6 +1346,35 @@
   font-weight: 800;
   color: var(--muted);
 }
+.pakke__holders {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.holder {
+  display: grid;
+  grid-template-columns: 44px 150px 1fr;
+  gap: 14px;
+  align-items: center;
+  font-size: 22px;
+  padding: 4px 12px 4px 4px;
+  border-radius: 999px;
+  transition: background 0.4s;
+}
+.holder--empty {
+  opacity: 0.45;
+}
+.holder--hit {
+  background: rgba(233, 168, 74, 0.16);
+}
+.holder__parcels {
+  display: flex;
+  gap: 4px;
+  color: var(--gold);
+}
+.holder__parcels .icon {
+  animation: fadeup2 0.4s var(--ease) both;
+}
 .pakke__feed {
   display: grid;
   gap: 10px;

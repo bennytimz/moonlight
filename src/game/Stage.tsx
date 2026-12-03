@@ -746,14 +746,33 @@ function Pakke({ pub, r, people }: { pub: PublicView; r: R; people: PublicPlayer
         <h1>{steal ? 'Steal!' : 'The pile'}</h1>
         <p>{steal ? 'A six steals from whoever holds the most. The timer is hidden — the gong could come any second.' : 'Roll a six on your phone to take a parcel.'}</p>
       </div>
+      {steal ? (
+        <div className="pakke__holders" aria-label="Who holds the parcels">
+          {people
+            .map((p) => ({ p, n: parcels.filter((x) => x.holderId === p.id).length }))
+            .sort((a, b) => b.n - a.n)
+            .map(({ p, n }) => (
+              <div key={p.id} className={`holder ${n ? '' : 'holder--empty'} ${last?.result === 'steal' && (last.playerId === p.id || last.fromId === p.id) ? 'holder--hit' : ''}`}>
+                <Avatar p={p} size={44} />
+                <b>{p.name}</b>
+                <span className="holder__parcels">
+                  {Array.from({ length: n }, (_, i) => (
+                    <Icon key={i} name="parcel" size={30} />
+                  ))}
+                </span>
+              </div>
+            ))}
+        </div>
+      ) : (
       <div className="pakke__pile" aria-label={`${pile.length} parcels left`}>
         {parcels.map((p, i) => (
           <div key={p.id} className={`parcel ${p.holderId ? 'parcel--taken' : ''}`} style={{ '--i': i, '--n': parcels.length } as CSSProperties}>
             <Icon name="parcel" size={58} />
           </div>
         ))}
-        <span className="pakke__count num">{steal ? '' : `${pile.length} left`}</span>
+        <span className="pakke__count num">{`${pile.length} left`}</span>
       </div>
+      )}
       <div className="pakke__feed">
         {recent.map((e) => (
           <div key={e.id} className={`roll roll--${e.result}`}>
