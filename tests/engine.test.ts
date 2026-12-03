@@ -604,14 +604,14 @@ describe('full nights', () => {
       r.tick();
     }
     expect(r.s.phase.kind).toBe('book');
-    for (const k of ['ttt_vote', 'ttt_reveal', 'almond_reveal', 'story_share', 'riddle_reveal', 'hum_guess', 'hum_reveal', 'tvn_reveal', 'pakke_steal', 'crown']) expect(seen).toContain(k);
+    for (const k of ['ttt_vote', 'ttt_reveal', 'almond_reveal', 'story_share', 'hum_guess', 'hum_reveal', 'tvn_reveal', 'pakke_steal', 'crown']) expect(seen).toContain(k);
     const book = r.book()!;
     expect(book.stories[0].story?.audioUrl).toBe('/demo/ronke-story.mp3');
     expect(book.hums[0].song).toBe('Amazing Grace');
     expect(book.countries.length).toBe(3);
     expect(r.s.players[me].score).toBeGreaterThan(0);
     const elapsed = (clock - r.s.createdAt) / 1000;
-    expect(elapsed).toBeLessThan(330);
+    expect(elapsed).toBeLessThan(240);
   });
 });
 

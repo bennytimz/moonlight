@@ -6,18 +6,20 @@
 // are kept in Netlify Blobs, so a cold start picks up exactly where it left off.
 
 import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
 import crypto from 'node:crypto';
 import { WebSocketServer, type WebSocket } from 'ws';
 import { getStore } from '@netlify/blobs';
 import { getContext, onShutdown, onStart, type Config } from '@netlify/server';
 import { RegExpMatcher, englishDataset, englishRecommendedTransformers } from 'obscenity';
-import { Room, createRoomState, type Deps } from '../../shared/engine';
-import { diff } from '../../shared/diff';
-import type { Book, Geo, PrivateView, PublicView, RoomState } from '../../shared/types';
-import { bookPage, renderOg } from './og';
+import { Room, createRoomState, type Deps } from '../../shared/engine.ts';
+import { diff } from '../../shared/diff.ts';
+import type { Book, Geo, PrivateView, PublicView, RoomState } from '../../shared/types.ts';
+import { bookPage, renderOg } from './og.ts';
 
 export const config: Config = {
-  includedFiles: ['assets/**'],
+  includedFiles: ['assets/**', '../../dist/index.html'],
 };
 
 // ------------------------------------------------------------------ deps
@@ -272,10 +274,26 @@ const AUDIO_TYPES = new Set(['audio/webm', 'audio/ogg', 'audio/mp4', 'audio/mpeg
 const MAX_AUDIO = 600 * 1024;
 
 let shellCache: { html: string; at: number } | null = null;
+const SHELL_PATHS = [
+  path.join(import.meta.dirname ?? '.', '..', '..', 'dist', 'index.html'),
+  path.join(import.meta.dirname ?? '.', 'dist', 'index.html'),
+  path.join(process.cwd(), 'dist', 'index.html'),
+];
 async function shell(origin: string): Promise<string> {
   if (shellCache && Date.now() - shellCache.at < 300_000) return shellCache.html;
-  const res = await fetch(`${origin}/index.html`);
-  const html = await res.text();
+  let html = '';
+  for (const p of SHELL_PATHS) {
+    try {
+      html = fs.readFileSync(p, 'utf8');
+      break;
+    } catch {
+      /* next */
+    }
+  }
+  if (!html) {
+    const res = await fetch(`${origin}/index.html`, { signal: AbortSignal.timeout(4000) });
+    html = await res.text();
+  }
   shellCache = { html, at: Date.now() };
   return html;
 }
@@ -400,9 +418,10 @@ async function handle(req: http.IncomingMessage, res: http.ServerResponse) {
 
     if (path === '/api/health') return json(res, 200, { ok: true, rooms: rooms.size, up: Math.round(process.uptime()) });
 
-    // --- everything else: the app shell renders its own 404
+    // --- everything else: the app shell (it renders its own 404 page)
     const html = await shell(originNow(req)).catch(() => '<!doctype html><title>Moonlight</title><p>The moon is behind a cloud.</p>');
-    res.writeHead(404, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
+    const app = /^\/(room\/[A-Za-z]{4}(\/screen)?|traditions|how-it-works)\/?$/.test(path);
+    res.writeHead(app ? 200 : 404, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' });
     res.end(html);
   } catch (e) {
     log('error', path, e);

@@ -1,4 +1,4 @@
-import type { Gen, Geo, PhaseKind, PlayerAction, RoomState, TTTRound, TvnRound, HumRound } from '../types';
+import type { Gen, Geo, PhaseKind, PlayerAction, RoomState, TTTRound, TvnRound, HumRound } from '../types.ts';
 
 // Demo Night: a warm scripted family played by server-driven seats.
 // The viewer is a real sixth guest; everything runs on the real engine.
@@ -38,7 +38,7 @@ export const DEMO_TTT = {
     text:
       'Every morning my mother woke me before the cockerel. I fried akara by the roadside, and the whole street knew my smell before they knew my name. The school bus driver took two every day — and never once paid! That roadside taught me to talk to anybody.',
     audioUrl: '/demo/ronke-story.mp3',
-    duration: 17,
+    duration: 20,
   },
 };
 
@@ -48,7 +48,7 @@ export const DEMO_HUM = {
   subject: 'b_ronke',
   prompt: 'Hum a church, mosque or choir song you remember.',
   audioUrl: '/demo/ronke-hum.mp3',
-  duration: 14,
+  duration: 18,
   caption: {
     song: 'Amazing Grace',
     memory: 'We sang it every Sunday at St. Anne’s. I was nineteen and the loudest alto in Ibadan.',
@@ -72,12 +72,19 @@ export const DEMO_TVN = {
   almondGuesses: { b_ronke: 'b_femi', b_femi: 'b_mum', b_mum: 'b_dad', b_dad: 'b_tolu' } as Record<string, string>,
 };
 
-export const DEMO_PLAN = ['ttt', 'riddle', 'hum', 'tvn', 'pakke'] as const;
+export const DEMO_PLAN = ['ttt', 'hum', 'tvn', 'pakke'] as const;
 
 /** Faster timings for a solo judge. Seconds. */
 export const DEMO_TIMES = {
   opening: 30,
-  intro: 5,
+  intro: 4,
+  pakkeIntro: 7,
+  scores: 4,
+  almondReveal: 6,
+  riddleReveal: 7,
+  humReveal: 8,
+  tvnReveal: 7,
+  crown: 10,
   write: 50,
   vote: 25,
   almondGuess: 15,
@@ -86,8 +93,8 @@ export const DEMO_TIMES = {
   humGuess: 35,
   humJudge: 15,
   tvnAnswer: 30,
-  pakkePile: 30,
-  steal: [18, 26] as [number, number],
+  pakkePile: 25,
+  steal: [14, 20] as [number, number],
 };
 
 interface Planned {
@@ -130,7 +137,7 @@ export function demoPlan(s: RoomState, kind: PhaseKind): Planned[] {
       const guesses = s.round?.kind === 'tvn' ? DEMO_TVN.almondGuesses : DEMO_TTT.almondGuesses;
       Object.entries(guesses).forEach(([pid, target], i) => {
         const t = target === 'viewer' ? viewer : target;
-        if (t && s.players[t]) out.push({ pid, delay: jitter(2500, i), action: { type: 'guessAlmond', playerId: t } });
+        if (t && s.players[t]) out.push({ pid, delay: 1100 + i * 650, action: { type: 'guessAlmond', playerId: t } });
       });
       break;
     }

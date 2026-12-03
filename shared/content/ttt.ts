@@ -1,4 +1,4 @@
-import type { Gen } from '../types';
+import type { Gen } from '../types.ts';
 
 // Tell Me True prompts. {name} is replaced by the subject's name.
 // Codes: E = Elder, P = Parent, G = Grown-up, Y = Young one.

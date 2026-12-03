@@ -1,0 +1,494 @@
+/* Moonlight — "Indigo Night: adire under the moon" */
+
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-italic.woff2') format('woff2');
+  font-weight: 300 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('/fonts/figtree.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root {
+  --night: #0e1638;
+  --night-2: #18225a;
+  --night-3: #1f2b6b;
+  --adire: #2a3a8c;
+  --moon: #f3ebd3;
+  --gold: #e9a84a;
+  --gold-deep: #c9862b;
+  --kola: #b5483a;
+  --sage: #7fa38a;
+  --cream: #f7f1e3;
+  --ink: #0e1638;
+  --muted: rgba(247, 241, 227, 0.74);
+  --faint: rgba(247, 241, 227, 0.16);
+  --line: rgba(243, 235, 211, 0.22);
+  --display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+  --ui: 'Figtree', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M0 0h3v1H0zM3 3h3v1H3z' fill='%23F3EBD3' fill-opacity='.035'/%3E%3Cpath d='M1 3v3H0V3zM4 0v3H3V0z' fill='%23000' fill-opacity='.06'/%3E%3C/svg%3E");
+  --band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='28' viewBox='0 0 96 28'%3E%3Cg fill='none' stroke='%23F3EBD3' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='14' cy='14' r='8.5'/%3E%3Ccircle cx='14' cy='14' r='3.6'/%3E%3Cpath d='M35 3.5c5.5 4.2 5.5 16.8 0 21-5.5-4.2-5.5-16.8 0-21zM35 6v16'/%3E%3Cpath d='M49 10c3.6-3.6 7.2 3.6 10.8 0s7.2 3.6 10.8 0M49 18c3.6-3.6 7.2 3.6 10.8 0s7.2 3.6 10.8 0'/%3E%3C/g%3E%3Cg fill='%23F3EBD3'%3E%3Ccircle cx='84' cy='8' r='1.7'/%3E%3Ccircle cx='90' cy='14' r='1.7'/%3E%3Ccircle cx='84' cy='20' r='1.7'/%3E%3Ccircle cx='78' cy='14' r='1.7'/%3E%3Ccircle cx='84' cy='14' r='.9'/%3E%3C/g%3E%3C/svg%3E");
+  --band-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='28' viewBox='0 0 96 28'%3E%3Cg fill='none' stroke='%23E9A84A' stroke-width='1.2' stroke-linecap='round'%3E%3Ccircle cx='14' cy='14' r='8.5'/%3E%3Ccircle cx='14' cy='14' r='3.6'/%3E%3Cpath d='M35 3.5c5.5 4.2 5.5 16.8 0 21-5.5-4.2-5.5-16.8 0-21zM35 6v16'/%3E%3Cpath d='M49 10c3.6-3.6 7.2 3.6 10.8 0s7.2 3.6 10.8 0M49 18c3.6-3.6 7.2 3.6 10.8 0s7.2 3.6 10.8 0'/%3E%3C/g%3E%3Cg fill='%23E9A84A'%3E%3Ccircle cx='84' cy='8' r='1.7'/%3E%3Ccircle cx='90' cy='14' r='1.7'/%3E%3Ccircle cx='84' cy='20' r='1.7'/%3E%3Ccircle cx='78' cy='14' r='1.7'/%3E%3C/g%3E%3C/svg%3E");
+  --dots: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='5' cy='5' r='1.4' fill='%23F3EBD3'/%3E%3Ccircle cx='16' cy='16' r='1.4' fill='%23F3EBD3'/%3E%3C/svg%3E");
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--night);
+  color: var(--cream);
+  font-family: var(--ui);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+
+/* the night sky with a woven cloth texture */
+.sky {
+  position: relative;
+  min-height: 100dvh;
+  background:
+    var(--weave),
+    radial-gradient(120% 80% at 78% 8%, #23317c 0%, #172158 38%, #0e1638 70%, #0a1029 100%);
+  isolation: isolate;
+}
+.sky::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 50% at 12% 100%, rgba(233, 168, 74, 0.1), transparent 70%);
+  z-index: -1;
+}
+
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  margin: 0;
+  font-optical-sizing: auto;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+}
+
+.kicker {
+  font-family: var(--ui);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* ------------------------------------------------------------------ buttons
+   Stitched like resist-dyed cloth: a dashed thread just inside the edge. */
+
+.btn {
+  --bg: var(--gold);
+  --fg: var(--ink);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  min-height: 60px;
+  padding: 0 1.6em;
+  border: 0;
+  border-radius: 16px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 700 1.08rem/1 var(--ui);
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.35) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.16) inset,
+    0 10px 30px -12px rgba(233, 168, 74, 0.55);
+  transition:
+    transform 0.15s var(--ease),
+    box-shadow 0.2s var(--ease),
+    opacity 0.2s;
+  user-select: none;
+  touch-action: manipulation;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1.5px dashed color-mix(in srgb, var(--fg) 28%, transparent);
+  border-radius: 12px;
+  pointer-events: none;
+}
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(2px) scale(0.99);
+}
+.btn[disabled] {
+  opacity: 0.42;
+  cursor: not-allowed;
+  transform: none;
+}
+.btn--moon {
+  --bg: var(--moon);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.6) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.12) inset,
+    0 10px 34px -12px rgba(243, 235, 211, 0.5);
+}
+.btn--ghost {
+  --bg: transparent;
+  --fg: var(--cream);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.btn--ghost::after {
+  display: none;
+}
+.btn--ghost:hover {
+  box-shadow: inset 0 0 0 1.5px rgba(243, 235, 211, 0.5);
+}
+.btn--kola {
+  --bg: var(--kola);
+  --fg: var(--cream);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.2) inset,
+    0 -3px 0 rgba(0, 0, 0, 0.2) inset;
+}
+.btn--big {
+  min-height: 76px;
+  font-size: 1.3rem;
+  border-radius: 20px;
+}
+.btn--wide {
+  width: 100%;
+}
+.btn--small {
+  min-height: 44px;
+  font-size: 0.95rem;
+  padding: 0 1em;
+  border-radius: 12px;
+}
+.btn--small::after {
+  inset: 4px;
+  border-radius: 9px;
+}
+
+.iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(243, 235, 211, 0.08);
+  color: var(--cream);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.iconbtn:hover {
+  background: rgba(243, 235, 211, 0.14);
+}
+
+/* ------------------------------------------------------------------ inputs */
+
+.field {
+  display: grid;
+  gap: 8px;
+}
+.field > span {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+.input,
+textarea.input {
+  width: 100%;
+  min-height: 60px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: rgba(10, 16, 41, 0.55);
+  color: var(--cream);
+  font: 600 1.15rem/1.35 var(--ui);
+  transition: border-color 0.2s;
+}
+textarea.input {
+  min-height: 120px;
+  resize: none;
+}
+.input::placeholder {
+  color: rgba(247, 241, 227, 0.42);
+}
+.input:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(233, 168, 74, 0.16);
+}
+
+/* ------------------------------------------------------------------ the moon */
+
+.moon {
+  --moon-size: 320px;
+  position: relative;
+  width: var(--moon-size);
+  height: var(--moon-size);
+  color: var(--moon);
+  flex: none;
+}
+.moon__glow {
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(243, 235, 211, 0.34) 0%, rgba(233, 168, 74, 0.11) 34%, rgba(233, 168, 74, 0) 66%);
+  transition:
+    opacity 1.2s var(--ease),
+    transform 1.2s var(--ease);
+  opacity: 0.85;
+}
+.moon__rings {
+  position: absolute;
+  inset: -40%;
+  width: 180%;
+  height: 180%;
+  animation: spin 160s linear infinite;
+}
+.moon__disc {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: breathe 7s ease-in-out infinite;
+  filter: drop-shadow(0 0 calc(var(--moon-size) * 0.08) rgba(243, 235, 211, 0.35));
+}
+.moon--bright .moon__glow {
+  opacity: 1;
+  transform: scale(1.25);
+}
+.moon--bright .moon__disc {
+  filter: drop-shadow(0 0 calc(var(--moon-size) * 0.16) rgba(255, 246, 220, 0.75));
+}
+.moon--dim .moon__glow {
+  opacity: 0.4;
+}
+.moon--flicker .moon__disc {
+  animation: flicker 1.6s steps(1) 2;
+}
+.moon--pulse .moon__glow {
+  animation: pulse 0.5s var(--ease);
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.022);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes flicker {
+  0% { opacity: 1; }
+  12% { opacity: 0.55; }
+  18% { opacity: 1; }
+  40% { opacity: 0.7; }
+  46% { opacity: 1; }
+  70% { opacity: 0.82; }
+  76% { opacity: 1; }
+}
+@keyframes pulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+/* ------------------------------------------------------------------ adire bands */
+
+.adire-band {
+  height: 28px;
+  background: var(--band) repeat-x center / 96px 28px;
+  opacity: 0.32;
+}
+.adire-band--gold {
+  background-image: var(--band-gold);
+  opacity: 0.5;
+}
+.motif {
+  color: var(--moon);
+  opacity: 0.6;
+}
+
+/* ------------------------------------------------------------------ avatars */
+
+.avatar {
+  --size: 56px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.avatar__face {
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.28), transparent 60%),
+    var(--hue);
+  color: var(--ink);
+  font: 600 calc(var(--size) * 0.46) / 1 var(--display);
+  box-shadow:
+    0 0 0 2px rgba(14, 22, 56, 0.9),
+    0 0 0 3.5px color-mix(in srgb, var(--hue) 55%, transparent);
+  transition:
+    box-shadow 0.4s var(--ease),
+    transform 0.4s var(--ease),
+    filter 0.4s;
+}
+.avatar--lit .avatar__face {
+  box-shadow:
+    0 0 0 2px rgba(14, 22, 56, 0.9),
+    0 0 0 4px var(--gold),
+    0 0 28px 4px rgba(233, 168, 74, 0.55);
+}
+.avatar--away .avatar__face {
+  filter: grayscale(0.7) brightness(0.65);
+}
+.avatar__lantern {
+  position: absolute;
+  right: -10%;
+  bottom: -8%;
+  display: grid;
+  place-items: center;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--night);
+  color: var(--gold);
+  box-shadow: 0 0 12px rgba(233, 168, 74, 0.6);
+}
+.avatar__name {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  line-height: 1.15;
+  max-width: calc(var(--size) * 2.4);
+}
+.avatar__name b {
+  font-weight: 700;
+  font-size: 0.95em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.avatar__name small {
+  color: var(--muted);
+  font-size: 0.78em;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ misc */
+
+.cloud {
+  position: fixed;
+  left: 50%;
+  top: 14px;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(14, 22, 56, 0.92);
+  box-shadow: inset 0 0 0 1.5px var(--line);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.cloud .icon {
+  color: var(--gold);
+  animation: breathe 2s ease-in-out infinite;
+}
+
+.page-loader {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -100,6 +100,7 @@ export interface TTTRound {
   gains: Record<string, number>;
   houseLie: string;
   rejected?: Record<string, boolean>;
+  revealStep?: number;
   skipped?: boolean;
 }
 
@@ -165,6 +166,7 @@ export interface PakkeRound {
   nextRollAt: Record<string, number>;
   rollSeq: number;
   hiddenEnd: number | null; // SECRET until the gong
+  unwrapStep?: number;
   gains: Record<string, number>;
 }
 

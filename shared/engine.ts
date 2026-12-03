@@ -27,11 +27,11 @@ import type {
   RoundKind,
   TTTRound,
   TvnRound,
-} from './types';
-import { GENS } from './types';
-import { TTT_PROMPTS, fillName, possessive } from './content/ttt';
-import { TVN_PROMPTS, HUM_PROMPTS, RIDDLES } from './content/packs';
-import { DEMO_FAMILY, DEMO_HUM, DEMO_PLAN, DEMO_RIDDLE_ID, DEMO_TIMES, DEMO_TTT, DEMO_TVN, demoPlan } from './content/demo';
+} from './types.ts';
+import { GENS } from './types.ts';
+import { TTT_PROMPTS, fillName, possessive } from './content/ttt.ts';
+import { TVN_PROMPTS, HUM_PROMPTS, RIDDLES } from './content/packs.ts';
+import { DEMO_FAMILY, DEMO_HUM, DEMO_PLAN, DEMO_RIDDLE_ID, DEMO_TIMES, DEMO_TTT, DEMO_TVN, demoPlan } from './content/demo.ts';
 
 export interface Deps {
   now: () => number;
@@ -187,10 +187,12 @@ export function createRoomState(code: string, opts: { family?: string; demo?: bo
 // ------------------------------------------------------------------ the room
 
 export class Room {
-  constructor(
-    public s: RoomState,
-    private d: Deps,
-  ) {}
+  s: RoomState;
+  private d: Deps;
+  constructor(s: RoomState, d: Deps) {
+    this.s = s;
+    this.d = d;
+  }
 
   private get now() {
     return this.d.now();
@@ -580,7 +582,9 @@ export class Room {
     if (best) this.s.moments.push({ kind: 'fake', title: `The lie that fooled ${best.fooled}`, body: best.text, by: best.author, weight: 2 + best.fooled });
 
     const fakes = r.answers.filter((a) => !a.truth).length;
-    this.enter('ttt_reveal', 3.5 + fakes * 3.4 + 6.5);
+    const step = this.s.demo ? 2.5 : 3.4;
+    r.revealStep = step * 1000;
+    this.enter('ttt_reveal', 3.5 + fakes * step + (this.s.demo ? 5 : 6.5));
   }
 
   // -------------------------------------------------------------- the almond
@@ -839,7 +843,9 @@ export class Room {
       }
     }
     const held = r.parcels.filter((p) => p.holderId).length;
-    this.enter('pakke_unwrap', Math.min(26, 5 + held * 2.4));
+    const step = this.s.demo ? 1.6 : 2.4;
+    r.unwrapStep = step * 1000;
+    this.enter('pakke_unwrap', Math.min(26, (this.s.demo ? 3.5 : 5) + held * step));
   }
 
   private crown() {
@@ -1229,6 +1235,7 @@ export class Room {
           out.answers = r.answers;
           out.votes = r.votes;
           out.gains = r.gains;
+          out.step = r.revealStep ?? 3400;
         }
         if (k === 'almond_guess') out.almondGuessed = Object.keys(r.almond.guesses);
         if (reveal('almond_reveal', 'story', 'story_share', 'scores')) out.almond = r.almond.holderId ? r.almond : null;
@@ -1297,6 +1304,7 @@ export class Room {
           parcels: r.parcels.map((p) => (unwrap ? p : { id: p.id, holderId: p.holderId })),
           rolls: r.rolls,
           gains: unwrap ? r.gains : {},
+          step: r.unwrapStep ?? 2400,
         };
       }
     }

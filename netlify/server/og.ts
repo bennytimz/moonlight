@@ -3,7 +3,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Book } from '../../shared/types';
+import type { Book } from '../../shared/types.ts';
 
 function assetsDir(): string {
   const here = (import.meta as any).dirname ?? path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1'));
