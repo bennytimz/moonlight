@@ -2,6 +2,8 @@ import React from 'react';
 import { AbsoluteFill, Sequence } from 'remotion';
 import demoJson from '../public/clips/demo.json';
 import nightJson from '../public/clips/night-tv.json';
+import night2Json from '../public/clips/night2-tv.json';
+import night2Phone from '../public/clips/night2-phone.json';
 import { Captions } from './Captions';
 import { End, Hook, Origin, Quote, Title } from './illustrations';
 import { Band, C, Card, Fade, Label, Moon, Phone, SANS, SERIF, Sky, ramp, useT } from './kit';
@@ -9,6 +11,9 @@ import { FPS, SCENES } from './timeline';
 
 const DM = (demoJson as any).marks as Record<string, number>;
 const NM = (nightJson as any).marks as Record<string, number>;
+const N2 = (night2Json as any).marks as Record<string, number>;
+// the second recording's phone started this much after its TV
+const PHONE2_OFFSET = (N2.riddle ?? 0) - ((night2Phone as any).marks.riddle ?? N2.riddle ?? 0);
 const dm = (k: string, alt?: string) => DM[k] ?? (alt ? DM[alt] : 0) ?? 0;
 const PHONE_OFFSET = 1.74; // night-phone started this much after night-tv
 const f = (s: number) => Math.round(s * FPS);
@@ -111,8 +116,8 @@ const Almond: React.FC = () => {
 };
 
 const Riddle: React.FC = () => {
-  const r = NM.riddle ?? 310.7;
-  const rr = NM.riddle_reveal ?? 319.8;
+  const r = N2.riddle;
+  const rr = N2.riddle_reveal;
   return (
     <>
       <Backdrop />
@@ -124,8 +129,8 @@ const Riddle: React.FC = () => {
             b: 6.4,
             el: (
               <>
-                <Card src="night-tv" start={r - 0.2} rate={1.3} dur={6.4} {...TV_SMALL} push={[1, 1.05]} focus={[30, 30]} />
-                <Phone start={r - 0.2 - PHONE_OFFSET} rate={1.3} {...PHONE_AT} />
+                <Card src="night2-tv" start={r - 0.2} rate={1.3} dur={6.4} {...TV_SMALL} push={[1, 1.05]} focus={[30, 30]} />
+                <Phone start={r - 0.2 - PHONE2_OFFSET} rate={1.3} {...PHONE_AT} clip="night2-phone" />
               </>
             ),
           },
@@ -134,8 +139,8 @@ const Riddle: React.FC = () => {
             b: 11.2,
             el: (
               <>
-                <Card src="night-tv" start={rr + 0.2} dur={4.8} {...TV_SMALL} push={[1.03, 1.08]} focus={[30, 35]} />
-                <Phone start={rr + 0.2 - PHONE_OFFSET} {...PHONE_AT} />
+                <Card src="night2-tv" start={rr + 0.2} dur={4.8} {...TV_SMALL} push={[1.03, 1.08]} focus={[30, 35]} />
+                <Phone start={rr + 0.2 - PHONE2_OFFSET} {...PHONE_AT} clip="night2-phone" />
               </>
             ),
           },

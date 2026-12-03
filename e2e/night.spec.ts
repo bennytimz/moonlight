@@ -83,10 +83,10 @@ test('a Short night: one screen, four phones, all the way to the Book', async ({
   await expect(tv.locator('.lobby__code')).toBeVisible();
 
   const phones: Page[] = [];
-  for (let i = 0; i < PHONES; i++) phones.push(await phone(browser, code, FAMILY[i][0], FAMILY[i][1], i === 3));
+  for (let i = 0; i < PHONES; i++) phones.push(await phone(browser, code, FAMILY[i][0], FAMILY[i][1], i === PHONES - 1));
   await expect(tv.locator('.lobby__seat')).toHaveCount(PHONES);
   // a remote seat shows its lantern
-  await expect(tv.locator('.lobby__seat .avatar__lantern')).toHaveCount(PHONES >= 4 ? 1 : 0);
+  await expect(tv.locator('.lobby__seat .avatar__lantern')).toHaveCount(1);
   await tv.getByRole('button', { name: /Short night/ }).click();
   await expect(tv.locator('.opening__call')).toBeVisible();
 
@@ -102,7 +102,7 @@ test('a Short night: one screen, four phones, all the way to the Book', async ({
   await expect(tv.locator('.bookready')).toBeVisible();
 
   // the remote phone shows a live mirror of the screen
-  await expect(phones[3].locator('.mirror')).toBeVisible();
+  await expect(phones[PHONES - 1].locator('.mirror')).toBeVisible();
 
   const href = await phones[0].getByRole('link', { name: 'Open the Book' }).getAttribute('href');
   const book = phones[0];

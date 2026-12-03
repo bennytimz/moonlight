@@ -89,7 +89,8 @@ async function night(browser) {
     ['Dad', 'Parent'],
     ['Tolu', 'Young one'],
   ];
-  const rec = await recorder(tv, 'night-tv', 1920, 1080);
+  const P = process.env.CLIP || 'night';
+  const rec = await recorder(tv, P + '-tv', 1920, 1080);
   let grec = null;
   const phones = [];
   await wait(1500);
@@ -97,7 +98,7 @@ async function night(browser) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, extraHTTPHeaders: geo ? { 'x-moonlight-dev-geo': geo } : {} });
     const ph = await ctx.newPage();
     await ph.goto(`${BASE}/room/${code}`);
-    if (!grec) grec = await recorder(ph, 'night-phone', 780, 1688);
+    if (!grec) grec = await recorder(ph, P + '-phone', 780, 1688);
     await ph.getByPlaceholder('Grandma Ronke').pressSequentially(name, { delay: 35 });
     await ph.getByRole('button', { name: gen }).click();
     if (geo) await ph.getByRole('radio', { name: /Far away/ }).click();

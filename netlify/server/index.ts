@@ -15,6 +15,7 @@ import { getContext, onShutdown, onStart, type Config } from '@netlify/server';
 import { RegExpMatcher, englishDataset, englishRecommendedTransformers } from 'obscenity';
 import { Room, createRoomState, type Deps } from '../../shared/engine.ts';
 import { diff } from '../../shared/diff.ts';
+import { devGeo } from './devgeo.ts';
 import type { Book, Geo, PrivateView, PublicView, RoomState } from '../../shared/types.ts';
 import { bookPage, renderOg } from './og.ts';
 
@@ -450,13 +451,7 @@ server.on('upgrade', (req, socket, head) => {
   const url = new URL(req.url || '/', 'http://x');
   if (url.pathname !== '/ws') return socket.destroy();
   const code = (url.searchParams.get('room') || '').toUpperCase();
-  let geo = geoNow();
-  // Local development only: lets the e2e/video scripts seat a relative "far away".
-  const devGeo = process.env.NETLIFY_DEV === 'true' ? req.headers['x-moonlight-dev-geo'] : undefined;
-  if (typeof devGeo === 'string') {
-    const [country, countryName, city] = devGeo.split('|');
-    geo = { country, countryName, city };
-  }
+  const geo = devGeo(req.headers, process.env) ?? geoNow();
   wss.handleUpgrade(req, socket, head, (ws) => void attach(ws, code, geo));
 });
 

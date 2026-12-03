@@ -20,6 +20,7 @@ These are decisions made while building, mostly where the brief was open or two 
   - At most 500 live rooms per instance and 12 seats per room.
   - Audio uploads: 600 KB, a whitelist of audio MIME types, and 31 s or less.
   - Text: length-capped, with profanity filtered by `obscenity`.
+- **Dev-only location header.** `x-moonlight-dev-geo` (used by the e2e and video scripts to seat a relative in London) is read only when `NETLIFY_DEV` is `"true"`, which the Netlify CLI sets for `netlify dev` and deployed sites never have, and never when `CONTEXT` is `production`. Unit-tested in `tests/devgeo.test.ts`.
 - **Host token.** Creating a room returns a host token kept in `localStorage`. Pause, skip, kick and end check it on the server.
 - **No GitHub continuous deployment.** The deploy is a single manual `netlify deploy --prod --build`.
 
@@ -63,7 +64,11 @@ These are decisions made while building, mostly where the brief was open or two 
   - No purple-pink gradients, no glassmorphism, no emoji as icons (line icons only), and no centred hero with three cards. The landing is split asymmetrically with the moon on the right.
   - Flags for remote seats render as regional-indicator text. On Windows these show as letters ("GB"), which is acceptable and still not an icon.
 - **Fonts.** Fraunces + Figtree, subset with fontTools to the characters used (Latin-1, Yoruba underdots and tone marks, typographic punctuation).
-  - Fraunces has no mark positioning, so a tone mark on an underdotted vowel (the ọ́ in *àlọ́*, the ọ̀ in *Adébáyọ̀*) landed beside the letter. `scripts/fonts.py` builds composite glyphs (ọ̀ ọ́ ẹ̀ ẹ́ and capitals) and a `ccmp` ligature, in both the web woff2s and the server TTFs used for OG images.
+  - Neither face handled Yoruba fully. Figtree has **no** underdot letters (ọ ẹ ṣ and capitals) and no combining dot, so the UI font fell back to a system font and lost tone marks (the "ÀLỌ́ RIDDLE RACE" kicker). Fraunces has no mark positioning for a tone on an underdotted vowel. `scripts/fonts.py` (`add_yoruba`) now, for every face (web woff2s and server TTFs):
+    - builds the missing underdot letters as composites (base + the font's own dot, or a full stop);
+    - builds ọ́ ọ̀ ẹ́ ẹ̀ (and capitals) as composites;
+    - swaps them in with a `ccmp` ligature, appended to the font's existing `ccmp` when there is one (shapers read only the first `ccmp` record per language system).
+  - `e2e/yoruba.spec.ts` checks every face in both cases with canvas metrics (no fallback glyphs; marks on, not beside, the letter) and attaches a specimen screenshot. Run against the old Figtree, it fails as expected.
 - **Motion.** GSAP is lazy-loaded after first paint and skipped under `prefers-reduced-motion`. All sound is Web Audio synthesis (talking-drum, kalimba, bell, dice, gong, night bed); there are no audio files except the demo's.
 - **The stage** is drawn at 1600×900 and scaled, so it works on a TV, a laptop, the remote mirror and the demo split.
 
@@ -76,6 +81,15 @@ These are decisions made while building, mostly where the brief was open or two 
   - Pakkeleg: ScandiKitchen and Culture Trip. A first-choice article at The Local could not be found, so it is not cited.
 - No riddle is called "traditional" unless sourced.
 
+## Demo video
+
+- One film, `video/out/moonlight-demo.mp4`: 1920×1080, H.264/AAC, 2:39, following the brief's revised structure (hook and origin to 0:30, starting a night, Tell Me True in full, one beat per remaining part, the Book, Netlify Server and the end card).
+- All gameplay is real footage captured from local `netlify dev` (CDP screencast to ffmpeg, `scripts/capture.mjs`), composited in Remotion (`video/`) with drawn opening and closing scenes. The lobby's `localhost` address is covered with the production URL.
+- Voice-over: edge-tts `en-US-AvaNeural` at −5%. Yoruba words are spelled phonetically for the voice, and the captions show the real spelling.
+- Music: an original kalimba bed synthesised in numpy at −28 LUFS, sidechain-ducked under the voice at −16 LUFS.
+- Rendered in 15 s segments at concurrency 1, joined with ffmpeg concat. Checks: `freezedetect` (none of 1.5 s or longer) and EBU R128 (−15.6 LUFS integrated).
+- The riddle segment was re-captured and re-rendered after the font fix.
+
 ## Performance (first visit to `/`, gzip)
 
 - Total: 152 KB with preloaded fonts (budget 500 KB); about 210 KB once the italic face loads for the quote.
@@ -85,14 +99,15 @@ These are decisions made while building, mostly where the brief was open or two 
 ## Pre-flight checklist (before the one production deploy)
 
 - [x] `npm run typecheck`: clean
-- [x] `npm test`: 34 / 34
+- [x] `npm test`: 38 / 38 (engine, deltas, dev-only geo header)
 - [x] `npm run build` + `npm run budget`: within budget
 - [x] Local `netlify dev`: Blobs sandbox and WebSockets work, and rooms restore after a server reload
 - [x] e2e: Short night with a TV and 4 phones (one remote) to the Book
 - [x] e2e: solo Demo Night to the Book
+- [x] e2e: Yoruba renders in every face, upper and lower case (`e2e/yoruba.spec.ts`)
 - [x] Routes: `/`, `/room/:code`, `/room/:code/screen`, `/traditions`, `/how-it-works` return 200; unknown paths return 404 with the themed page; `/book/:id` has meta tags; `/og/book/:id.png`
 - [x] No secrets in the repo; no GitHub link to Netlify
-- [ ] `netlify status` shows **moonlight-night**, not once-around
+- [x] `netlify status` shows **moonlight-night** (id 4d78afb6…), not once-around; site API shows no repo, no build provider, no deploys yet
 - [ ] ONE `netlify deploy --prod --build`
 - [ ] Make production public; a logged-out request returns 200
 - [ ] Smoke test on production: health, create room, WebSocket join, Demo Night start, Book page + OG

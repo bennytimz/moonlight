@@ -137,14 +137,14 @@ export const Card: React.FC<{
 };
 
 /** A phone in a device frame playing the 780×1688 phone recording. */
-export const Phone: React.FC<{ start: number; x: number; y: number; h?: number; rate?: number; tilt?: number }> = ({ start, x, y, h = 820, rate = 1, tilt = 0 }) => {
+export const Phone: React.FC<{ start: number; x: number; y: number; h?: number; rate?: number; tilt?: number; clip?: string }> = ({ start, x, y, h = 820, rate = 1, tilt = 0, clip = 'night-phone' }) => {
   const t = useT();
   const w = h * (390 / 844);
   const bob = Math.sin(t * 1.1) * 6;
   return (
     <div style={{ position: 'absolute', left: x, top: y + bob, width: w + 28, height: h + 28, borderRadius: 58, background: '#070B1E', boxShadow: '0 40px 90px rgba(0,0,0,.6), inset 0 0 0 2px rgba(243,235,211,.18)', padding: 14, transform: `rotate(${tilt}deg)` }}>
       <div style={{ width: w, height: h, borderRadius: 46, overflow: 'hidden', position: 'relative' }}>
-        <OffthreadVideo src={staticFile('clips/night-phone.mp4')} startFrom={Math.round(start * 30)} playbackRate={rate} muted style={{ width: w, height: h }} />
+        <OffthreadVideo src={staticFile(`clips/${clip}.mp4`)} startFrom={Math.round(start * 30)} playbackRate={rate} muted style={{ width: w, height: h }} />
         <div style={{ position: 'absolute', top: 10, left: '50%', width: 110, height: 28, marginLeft: -55, borderRadius: 20, background: '#070B1E' }} />
       </div>
     </div>
