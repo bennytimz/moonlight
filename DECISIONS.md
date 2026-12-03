@@ -108,6 +108,11 @@ These are decisions made while building, mostly where the brief was open or two 
 - [x] Routes: `/`, `/room/:code`, `/room/:code/screen`, `/traditions`, `/how-it-works` return 200; unknown paths return 404 with the themed page; `/book/:id` has meta tags; `/og/book/:id.png`
 - [x] No secrets in the repo; no GitHub link to Netlify
 - [x] `netlify status` shows **moonlight-night** (id 4d78afb6…), not once-around; site API shows no repo, no build provider, no deploys yet
-- [ ] ONE `netlify deploy --prod --build`
-- [ ] Make production public; a logged-out request returns 200
-- [ ] Smoke test on production: health, create room, WebSocket join, Demo Night start, Book page + OG
+- [x] ONE `netlify deploy --prod --build` (deploy 6b10d72ab5d2611144901b22, Dec 3, 2026). Production deploys used: **1**
+- [x] Made production public (`sso_login_context: non_production`); a logged-out request returned 401 before and 200 after
+- [x] Production smoke test, all passing:
+  - HTTP checks (`scripts/smoke.mjs`): every route, the themed 404, `/og.png`, fonts, and an audio Range request (206)
+  - a Short night with a TV and 3 phones (one far away) through to the Book
+  - Demo Night solo in 4.1 min
+  - the Yoruba font tests
+  - after 25 min idle the server had scaled to zero (`up: 0`); the Book then loaded from Blobs, its OG card rendered, and its voice note played (`scripts/book-audio.mjs`)

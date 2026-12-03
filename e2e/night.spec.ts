@@ -135,6 +135,7 @@ test('Demo Night: a solo judge plays with the scripted family', async ({ browser
   for (const t of ['alo', 'lie', 'vote', 'guessAlmond', 'humGuess', 'tvnGuess', 'roll', 'book']) expect(seen).toContain(t);
   await p.getByRole('link', { name: 'Open the Book' }).first().click();
   await expect(p.getByRole('heading', { name: /The Book of The Adébáyọ̀ Family/ })).toBeVisible();
+  console.log(`BOOK_URL ${p.url()}`);
   await expect(p.getByText('Amazing Grace').first()).toBeVisible();
   await expect(p.getByText('Selling akara by the roadside before school').first()).toBeVisible();
 });
